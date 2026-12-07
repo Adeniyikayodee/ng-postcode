@@ -43,6 +43,8 @@ from ng_postcode.api import (
 
 ADO_EKITI = Coordinate(lat=7.6211, lng=5.2214)
 DOCUMENTED = ("EK01A03FK01", "LA11W06TC10", "FC03B06AG12")
+# Since December 2026 a test key reads a sandbox of public places instead.
+SANDBOX = ("FC01A01KP27", "FC01A01LR01")
 UNASSIGNED = "ZZ99Z99ZZ99"
 RECORDED: dict[str, Any] = json.loads(
     (Path(__file__).resolve().parents[1] / "spec" / "responses.json").read_text(encoding="utf-8")
@@ -121,18 +123,21 @@ def main() -> None:
     print(f"Using a {kind.strip('_')} key against {BASE_URL}")
     with httpx.Client(headers={"X-API-Key": key}, timeout=20.0) as http:
         print(f"healthz -> HTTP {http.get(BASE_URL + '/healthz').status_code}")
+        sandbox = "test" in kind
+        # Recorded answers come from the live dataset, which a test key no longer reads.
+        rec = (lambda name: None) if sandbox else (lambda name: name)
         answers = dict(zip(DOCUMENTED, ("lookup_not_found", None, "lookup_valid"), strict=True))
         results = [
-            check(http, f"lookup level 1, documented code {code}", lookup(Postcode(code), 1), Lookup, was)
-            for code, was in answers.items()
+            check(http, f"lookup level 1, code {code}", lookup(Postcode(code), 1), Lookup, rec(was))
+            for code, was in (dict.fromkeys(SANDBOX) if sandbox else answers).items()
         ]
         results += [
             check(http, "lookup level 1, unassigned code", lookup(Postcode(UNASSIGNED), 1), Lookup),
-            check(http, "autocomplete 'E'", autocomplete("E"), Autocomplete, "autocomplete_state"),
+            check(http, "autocomplete 'E'", autocomplete("E"), Autocomplete, rec("autocomplete_state")),
             check(http, "autocomplete 'EK 01 A'", autocomplete("EK 01 A"), Autocomplete),
-            check(http, "reverse, central Ado Ekiti", reverse(ADO_EKITI), Reverse, "reverse_found"),
+            check(http, "reverse, central Ado Ekiti", reverse(ADO_EKITI), Reverse, rec("reverse_found")),
             check(http, "reverse, central Ado Ekiti, 250 m", reverse(ADO_EKITI, 250), Reverse),
-            check(http, "nearby, Ado Ekiti", nearby(ADO_EKITI, 300), NearbyUnit, "nearby_found"),
+            check(http, "nearby, Ado Ekiti", nearby(ADO_EKITI, 300), NearbyUnit, rec("nearby_found")),
         ]
         if "--paid" in sys.argv:
             results.append(
