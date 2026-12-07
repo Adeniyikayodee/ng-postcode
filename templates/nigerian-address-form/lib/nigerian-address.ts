@@ -13,7 +13,7 @@ export const STATES = [
 export const EXAMPLE = "FC-02-A09-DB-09";
 
 const SEGMENT_HINTS: Record<Segment, string> = {
-  state: "The first two characters must be letters.",
+  state: "The first two letters must be a state code, such as LA for Lagos.",
   lga: "Characters 3 and 4 must be digits from 01 to 99.",
   district: "Characters 5 to 7 must be letters or digits.",
   area: "Characters 8 and 9 must be letters.",
