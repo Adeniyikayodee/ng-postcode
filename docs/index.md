@@ -96,7 +96,7 @@ let client = Client::new(std::env::var("NG_POSTCODE_API_KEY")?);
 let found = client.send(&api::lookup("FC-03-B06-AG-12".parse()?, 1)?)?;
 ```
 
-Level 1 confirms a code is assigned. Levels 2 and up return address details and consume credits. The API layer also covers autocomplete, reverse geocoding and nearby search.
+Level 1 confirms a code is assigned. Levels 2 and up add address details. On a live key every lookup and autocomplete uses credits. The API layer also covers autocomplete, reverse geocoding and nearby search.
 
 ## Use it from an AI assistant
 
