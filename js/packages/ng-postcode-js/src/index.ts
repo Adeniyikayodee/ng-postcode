@@ -31,6 +31,7 @@ export {
   parsePrefix,
   SEGMENTS,
   type Segment,
+  STATES,
   WrongLength,
   WrongPrefixLength,
 } from "./postcode.js";

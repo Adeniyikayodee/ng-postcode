@@ -2,6 +2,15 @@
 
 export const LENGTH = 11;
 
+// biome-ignore format: a table
+/** The 37 state codes NIPOST issues, in order, as `/v1/reference/states` lists them. */
+export const STATES = [
+  "AB", "AD", "AK", "AN", "BA", "BE", "BR", "BY", "CR", "DE", "EB", "ED", "EK", "EN", "FC", "GM",
+  "IM", "JI", "KD", "KE", "KG", "KN", "KT", "KW", "LA", "NA", "NI", "OG", "ON", "OS", "OY", "PL",
+  "RI", "SK", "TA", "YB", "ZA",
+] as const;
+const STATE_SET: ReadonlySet<string> = new Set(STATES);
+
 /** The five segments of a postcode, `AA-99-H77-BB-55`, widest first. */
 export const SEGMENTS = ["state", "lga", "district", "area", "unit"] as const;
 export type Segment = (typeof SEGMENTS)[number];
@@ -313,6 +322,7 @@ function validate(compact: string, through: Segment = "unit"): InvalidSegment | 
 }
 
 function accepts(segment: Segment, text: string): boolean {
+  if (segment === "state") return STATE_SET.has(text);
   if (ALPHA.has(segment)) return /^[A-Z]*$/.test(text);
   if (NUMERIC.has(segment)) return /^[0-9]*$/.test(text) && text !== "00";
   return /^[A-Z0-9]*$/.test(text);

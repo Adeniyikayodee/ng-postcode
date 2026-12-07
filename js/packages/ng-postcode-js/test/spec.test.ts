@@ -22,6 +22,7 @@ import {
   parseLenient,
   parsePrefix,
   type Segment,
+  STATES,
   WrongLength,
   WrongPrefixLength,
 } from "../src/postcode.js";
@@ -54,6 +55,10 @@ const expected = ({ canonical, corrections, error }: Case): Case =>
   JSON.parse(JSON.stringify({ canonical, corrections, error }));
 
 const vectors = spec("vectors");
+
+test("STATES is the shared list", () => {
+  expect(STATES).toEqual(vectors.states);
+});
 
 test.each(vectors.parse.valid as Case[])("parse valid $input", (c) => {
   const code = parse(c.input) as Postcode;
