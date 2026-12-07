@@ -18,7 +18,7 @@ export function nipostClient(key = ""): Client | null {
 
 /**
  * Whether NIPOST has assigned the code to a building, or null when it could not say.
- * A level 1 lookup, which uses no credits. Callers should accept the order on null.
+ * A level 1 lookup, the cheapest. Callers should accept the order on null.
  */
 export async function isAssigned(postcode: string, client: Client): Promise<boolean | null> {
   const code = parse(postcode);

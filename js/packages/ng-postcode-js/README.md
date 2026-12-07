@@ -60,7 +60,7 @@ if (found instanceof ApiError || found instanceof TransportError) {
 
 The client refuses redirects and a plain http base URL (except on this machine), so the key is never sent to another host or unencrypted. Response fields keep the API's own names, such as `administrative_address`.
 
-Get a key from the [NIPOST developer dashboard](https://dashboard.postcode.gov.ng). Level 1 lookups confirm a code is assigned; levels 2 and up return address details and consume credits.
+Get a key from the [NIPOST developer dashboard](https://dashboard.postcode.gov.ng). Level 1 lookups confirm a code is assigned; levels 2 and up add address details. On a live key every lookup and autocomplete uses credits; a test key reads NIPOST's free sandbox.
 
 ## License
 

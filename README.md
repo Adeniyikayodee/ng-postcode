@@ -198,7 +198,7 @@ For a whole address, [`docs/address-record.md`](docs/address-record.md) wraps th
 - **One behaviour, four languages:** Rust, Python, JavaScript and Java all run the cases in [`spec/`](spec), so they cannot drift apart. The Node MCP server registers its tools from [`spec/mcp.json`](spec/mcp.json), which the Python server generates.
 - **Offline first:** parsing and validation never touch the network. API access is a separate, optional layer.
 - **Errors are values:** expected failures, such as a malformed code or a rejected API key, come back as return values.
-- **Careful with money and guesses:** the MCP server caps lookups at the free level unless told otherwise, and never corrects a mistyped code into a paid call. The resolver gives an area or district code when that is all the evidence supports.
+- **Careful with money and guesses:** the MCP server caps lookups at level 1 unless told otherwise, and never corrects a mistyped code into a paid call. The resolver gives an area or district code when that is all the evidence supports.
 
 ## Status
 
