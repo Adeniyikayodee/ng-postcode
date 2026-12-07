@@ -10,7 +10,7 @@
       "description": "Checkout address form for Nigeria that accepts the 11-character NIPOST digital postcode (NDAPS), such as FC-02-A09-DB-09, checked offline with ng-postcode-js.",
       "dependencies": [
         "ng-postcode-js@^0.4.4",
-        "zod@^4.6.5"
+        "zod@^4.6.7"
       ],
       "files": [
         {
