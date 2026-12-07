@@ -6,6 +6,13 @@ use Segment::{Area, District, Lga, State, Unit};
 
 const LEN: usize = 11;
 
+/// The 37 state codes NIPOST issues, in order, as `/v1/reference/states` lists them.
+pub const STATES: [&str; 37] = [
+    "AB", "AD", "AK", "AN", "BA", "BE", "BR", "BY", "CR", "DE", "EB", "ED", "EK", "EN", "FC", "GM",
+    "IM", "JI", "KD", "KE", "KG", "KN", "KT", "KW", "LA", "NA", "NI", "OG", "ON", "OS", "OY", "PL",
+    "RI", "SK", "TA", "YB", "ZA",
+];
+
 /// A well-formed postcode, held in its compact upper-case form.
 ///
 /// Well formed is not the same as assigned: only the NIPOST API knows whether
@@ -16,7 +23,7 @@ pub struct Postcode([u8; LEN]);
 /// The five segments of a postcode, `AA-99-H77-BB-55`, from widest to narrowest.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Segment {
-    /// Two letters.
+    /// One of the codes in [`STATES`].
     State,
     /// Two digits, 01 to 99.
     Lga,
@@ -226,7 +233,8 @@ impl Segment {
 
     fn accepts(self, bytes: &[u8]) -> bool {
         match self {
-            State | Area => bytes.iter().all(u8::is_ascii_uppercase),
+            State => STATES.iter().any(|s| s.as_bytes() == bytes),
+            Area => bytes.iter().all(u8::is_ascii_uppercase),
             // 00 is never issued.
             Lga | Unit => bytes.iter().all(u8::is_ascii_digit) && bytes != b"00",
             District => bytes.iter().all(u8::is_ascii_alphanumeric),

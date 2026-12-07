@@ -1,6 +1,6 @@
 //! Runs the shared cases in `spec/vectors.json`, which every implementation must pass.
 
-use ng_postcode::{ParseError, Postcode, Prefix, Segment};
+use ng_postcode::{ParseError, Postcode, Prefix, Segment, STATES};
 use serde_json::{json, Value};
 
 const VECTORS: &str = include_str!("../spec/vectors.json");
@@ -47,6 +47,11 @@ fn error_json(error: &ParseError) -> Value {
     };
     json["message"] = error.to_string().into();
     json
+}
+
+#[test]
+fn states() {
+    assert_eq!(vectors()["states"], json!(STATES.as_slice()));
 }
 
 #[test]
