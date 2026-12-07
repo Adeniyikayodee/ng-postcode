@@ -81,7 +81,8 @@ def parsed(*landmarks: tuple[str, Relation]) -> ParsedAddress:
         ("Plot EK0101A03FK019", None),  # embedded in a longer token
         ("back of Fabian Hotel, Ado Ekiti", None),
         # Spaced words can read as a code; one written as a code wins, wherever it stands.
-        ("No 12 Oba St 45", "NO-12-OBA-ST-45"),
+        ("On 12 Oba St 45", "ON-12-OBA-ST-45"),
+        ("No 12 Oba St 45", None),  # NO is no state
         ("Flat 2B, No 12 Oba St 45, EK-01-A03-FK-01", "EK-01-A03-FK-01"),
         ("at 12 abc EK-01-A03-FK-01", "EK-01-A03-FK-01"),
     ],

@@ -225,13 +225,13 @@ async def test_a_code_a_test_key_cannot_confirm_says_so() -> None:
 
 @pytest.mark.anyio
 async def test_a_spaced_code_counts_only_when_nipost_confirms_it() -> None:
-    text = "No 12 Oba St 45, Ikeja"
+    text = "On 12 Oba St 45, Ikeja"
     for client in (nipost(valid=False), None):
         geocode = FakeGeocoder({text: "street"})
         result = await Resolver(nipost=client, geocoder=geocode).resolve(text)
         assert geocode.searched == [text]
         assert result.method == "geocoded"
-        assert result.evidence[0] == "'NO 12 OBA ST 45' in the address may be a postcode."
+        assert result.evidence[0] == "'ON 12 OBA ST 45' in the address may be a postcode."
 
     confirmed = await Resolver(nipost=nipost()).resolve("my code is ek 01 a03 fk 01")
     assert (confirmed.status, confirmed.method, confirmed.confidence) == (
