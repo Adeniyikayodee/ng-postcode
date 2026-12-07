@@ -14,12 +14,12 @@ CREATE FUNCTION ng_postcode_version() RETURNS text
 -- A well-formed code in its compact form, EK01A03FK01. Well formed is not assigned:
 -- only the NIPOST API knows whether a code belongs to a building.
 CREATE DOMAIN ng_postcode AS text COLLATE "C"
-    CHECK (VALUE ~ '^[A-Z]{2}(0[1-9]|[1-9][0-9])[A-Z0-9]{3}[A-Z]{2}(0[1-9]|[1-9][0-9])$');
+    CHECK (VALUE ~ '^(AB|AD|AK|AN|BA|BE|BR|BY|CR|DE|EB|ED|EK|EN|FC|GM|IM|JI|KD|KE|KG|KN|KT|KW|LA|NA|NI|OG|ON|OS|OY|PL|RI|SK|TA|YB|ZA)(0[1-9]|[1-9][0-9])[A-Z0-9]{3}[A-Z]{2}(0[1-9]|[1-9][0-9])$');
 
 -- A code cut off after one of its segments, such as the district EK01A03. A whole code
 -- is the narrowest prefix.
 CREATE DOMAIN ng_postcode_prefix AS text COLLATE "C"
-    CHECK (VALUE ~ '^[A-Z]{2}((0[1-9]|[1-9][0-9])([A-Z0-9]{3}([A-Z]{2}(0[1-9]|[1-9][0-9])?)?)?)?$');
+    CHECK (VALUE ~ '^(AB|AD|AK|AN|BA|BE|BR|BY|CR|DE|EB|ED|EK|EN|FC|GM|IM|JI|KD|KE|KG|KN|KT|KW|LA|NA|NI|OG|ON|OS|OY|PL|RI|SK|TA|YB|ZA)((0[1-9]|[1-9][0-9])([A-Z0-9]{3}([A-Z]{2}(0[1-9]|[1-9][0-9])?)?)?)?$');
 
 -- The letters and digits of a hyphenated, spaced or compact code, in upper case, or NULL
 -- if it holds anything else. translate() is used because upper() follows the locale.
@@ -32,7 +32,7 @@ $$;
 -- The code in any style as an ng_postcode, or NULL if it is not well formed.
 CREATE FUNCTION ng_postcode_parse(text) RETURNS ng_postcode
     LANGUAGE sql IMMUTABLE STRICT PARALLEL SAFE AS $$
-    SELECT CASE WHEN c ~ '^[A-Z]{2}(0[1-9]|[1-9][0-9])[A-Z0-9]{3}[A-Z]{2}(0[1-9]|[1-9][0-9])$'
+    SELECT CASE WHEN c ~ '^(AB|AD|AK|AN|BA|BE|BR|BY|CR|DE|EB|ED|EK|EN|FC|GM|IM|JI|KD|KE|KG|KN|KT|KW|LA|NA|NI|OG|ON|OS|OY|PL|RI|SK|TA|YB|ZA)(0[1-9]|[1-9][0-9])[A-Z0-9]{3}[A-Z]{2}(0[1-9]|[1-9][0-9])$'
         THEN c::ng_postcode END
     FROM (SELECT ng_postcode_compact($1) COLLATE "C") AS scanned(c)
 $$;
@@ -40,7 +40,7 @@ $$;
 -- The prefix in any style as an ng_postcode_prefix, or NULL if it is not well formed.
 CREATE FUNCTION ng_postcode_prefix_parse(text) RETURNS ng_postcode_prefix
     LANGUAGE sql IMMUTABLE STRICT PARALLEL SAFE AS $$
-    SELECT CASE WHEN c ~ '^[A-Z]{2}((0[1-9]|[1-9][0-9])([A-Z0-9]{3}([A-Z]{2}(0[1-9]|[1-9][0-9])?)?)?)?$'
+    SELECT CASE WHEN c ~ '^(AB|AD|AK|AN|BA|BE|BR|BY|CR|DE|EB|ED|EK|EN|FC|GM|IM|JI|KD|KE|KG|KN|KT|KW|LA|NA|NI|OG|ON|OS|OY|PL|RI|SK|TA|YB|ZA)((0[1-9]|[1-9][0-9])([A-Z0-9]{3}([A-Z]{2}(0[1-9]|[1-9][0-9])?)?)?)?$'
         THEN c::ng_postcode_prefix END
     FROM (SELECT ng_postcode_compact($1) COLLATE "C") AS scanned(c)
 $$;
