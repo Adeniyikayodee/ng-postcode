@@ -23,7 +23,7 @@ Sorting and joining on the column were within a fifth of each other.
 Each [release](https://github.com/Adeniyikayodee/ng-postcode/releases) tagged `pg-v` attaches a package for each PostgreSQL version from 14 to 18, for x86-64 and ARM Linux, built against the PostgreSQL project's own Debian and Ubuntu packages. Unpack the one for your version at the root of the filesystem:
 
 ```sh
-sudo tar -xzf ng_postcode-0.1.0-pg17-x86_64.tar.gz -C /
+sudo tar -xzf ng_postcode-0.2.0-pg17-x86_64.tar.gz -C /
 ```
 
 Then, in the database:
