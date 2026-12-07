@@ -40,7 +40,6 @@ jobs:
             (cd "$d" && uv export -q --frozen --all-groups --no-emit-local --no-hashes | uvx pip-audit --disable-pip --no-deps -r /dev/stdin)
           done
           for d in js templates/nigerian-address-form; do npm audit --prefix "$d" --omit=dev; done
-          npm audit --prefix mcp/smithery
       - name: A breaking change comes with a version that says so
         run: cargo semver-checks --all-features
       - name: The agent docs match the READMEs

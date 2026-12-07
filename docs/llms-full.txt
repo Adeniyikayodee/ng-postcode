@@ -277,7 +277,7 @@ cd js && npm ci && npm test                            # JavaScript library and 
 cd java && ./mvnw verify                               # Java libraries
 ```
 
-CI runs formatting, linting, type checks and tests for every package. Releases publish from tags (`v*` to crates.io; `py-v*`, `mcp-v*` and `agent-v*` to PyPI and the MCP Registry; `js-v*` and `js-mcp-v*` to npm) through trusted publishing, so no tokens are stored. Maven Central has no trusted publishing, so `java-v*` uses a token and a signing key held as environment secrets, and the upload is published by hand. An `mcp-v*` release also creates a GitHub release, which Glama rebuilds its listing from, and republishes the Smithery bundle with a key held the same way.
+CI runs formatting, linting, type checks and tests for every package. Releases publish from tags (`v*` to crates.io; `py-v*`, `mcp-v*` and `agent-v*` to PyPI and the MCP Registry; `js-v*` and `js-mcp-v*` to npm) through trusted publishing, so no tokens are stored. Maven Central has no trusted publishing, so `java-v*` uses a token and a signing key held as environment secrets, and the upload is published by hand. An `mcp-v*` release also creates a GitHub release, which Glama rebuilds its listing from.
 
 ## License
 
@@ -889,7 +889,7 @@ Most clients take this entry in their MCP settings:
 
 ### As a bundle
 
-[`bundle/`](https://github.com/Adeniyikayodee/ng-postcode/tree/main/mcp/bundle) holds an MCPB manifest for clients that install `.mcpb` files, such as Claude Desktop. It runs the published package with uv and asks for the API key in the client's own settings. Build it with `npx @anthropic-ai/mcpb pack mcp/bundle ng-postcode.mcpb` from the repository root. [`bundle-python/`](https://github.com/Adeniyikayodee/ng-postcode/tree/main/mcp/bundle-python) is the same bundle for hosts that only run Python bundles, such as Smithery; it starts the server with `uvx`, so uv must be installed. `scripts/smithery_bundle.py` builds the copy Smithery accepts, which also carries each tool's input schema.
+[`bundle/`](https://github.com/Adeniyikayodee/ng-postcode/tree/main/mcp/bundle) holds an MCPB manifest for clients that install `.mcpb` files, such as Claude Desktop. It runs the published package with uv and asks for the API key in the client's own settings. Build it with `npx @anthropic-ai/mcpb pack mcp/bundle ng-postcode.mcpb` from the repository root. [`bundle-python/`](https://github.com/Adeniyikayodee/ng-postcode/tree/main/mcp/bundle-python) is the same bundle for hosts that only run Python bundles; it starts the server with `uvx`, so uv must be installed.
 
 ## Configuration
 
