@@ -16,6 +16,7 @@ True
 """
 
 from ._postcode import (
+    STATES,
     Corrected,
     InvalidCharacter,
     InvalidSegment,
@@ -33,6 +34,7 @@ from ._postcode import (
 )
 
 __all__ = [
+    "STATES",
     "Corrected",
     "InvalidCharacter",
     "InvalidSegment",

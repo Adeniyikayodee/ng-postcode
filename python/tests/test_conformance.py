@@ -9,6 +9,7 @@ from typing import Any
 import pytest
 
 from ng_postcode import (
+    STATES,
     Corrected,
     InvalidCharacter,
     InvalidSegment,
@@ -30,6 +31,10 @@ CASES: dict[str, Any] = json.loads(VECTORS.read_text(encoding="utf-8")) if VECTO
 pytestmark = pytest.mark.skipif(
     not CASES, reason="spec/vectors.json lives in the repository, not the sdist"
 )
+
+
+def test_states() -> None:
+    assert list(STATES) == CASES["states"]
 
 
 def outcome(result: Postcode | Prefix | Corrected | ParseError) -> dict[str, Any]:

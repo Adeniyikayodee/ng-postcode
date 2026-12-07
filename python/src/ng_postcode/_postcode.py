@@ -8,6 +8,12 @@ from enum import Enum
 from typing import TypeAlias
 
 LENGTH = 11
+# The 37 state codes NIPOST issues, in order, as `/v1/reference/states` lists them.
+STATES = (
+    "AB", "AD", "AK", "AN", "BA", "BE", "BR", "BY", "CR", "DE", "EB", "ED", "EK", "EN", "FC", "GM",
+    "IM", "JI", "KD", "KE", "KG", "KN", "KT", "KW", "LA", "NA", "NI", "OG", "ON", "OS", "OY", "PL",
+    "RI", "SK", "TA", "YB", "ZA",
+)  # fmt: skip
 
 _LETTERS = frozenset(string.ascii_uppercase)
 _DIGITS = frozenset(string.digits)
@@ -313,6 +319,8 @@ def _validate(compact: str, through: Segment = Segment.UNIT) -> InvalidSegment |
 
 def _accepts(segment: Segment, text: str) -> bool:
     chars = set(text)
+    if segment is Segment.STATE:
+        return text in STATES
     if segment in _ALPHA:
         return chars <= _LETTERS
     if segment in _NUMERIC:
