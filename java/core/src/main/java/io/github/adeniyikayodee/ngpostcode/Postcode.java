@@ -4,6 +4,7 @@ import io.github.adeniyikayodee.ngpostcode.ParseError.InvalidCharacter;
 import io.github.adeniyikayodee.ngpostcode.ParseError.InvalidSegment;
 import io.github.adeniyikayodee.ngpostcode.ParseError.WrongLength;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
@@ -17,6 +18,12 @@ import java.util.stream.Collectors;
 public record Postcode(String compact) implements Parsed, Comparable<Postcode> {
 
     public static final int LENGTH = 11;
+
+    /** The 37 state codes NIPOST issues, in order, as {@code /v1/reference/states} lists them. */
+    public static final List<String> STATES = List.of(
+            "AB", "AD", "AK", "AN", "BA", "BE", "BR", "BY", "CR", "DE", "EB", "ED", "EK", "EN", "FC", "GM",
+            "IM", "JI", "KD", "KE", "KG", "KN", "KT", "KW", "LA", "NA", "NI", "OG", "ON", "OS", "OY", "PL",
+            "RI", "SK", "TA", "YB", "ZA");
 
     private static final Map<Character, Character> TO_LETTER = Map.of('0', 'O', '1', 'I', '5', 'S', '8', 'B');
     private static final Map<Character, Character> TO_DIGIT =
@@ -197,7 +204,8 @@ public record Postcode(String compact) implements Parsed, Comparable<Postcode> {
         for (Segment segment : Arrays.copyOf(Segment.values(), through.ordinal() + 1)) {
             CharSequence part = compact.subSequence(segment.start, segment.end);
             boolean accepted = switch (segment) {
-                case STATE, AREA -> part.chars().allMatch(Postcode::isUpper);
+                case STATE -> STATES.contains(part.toString());
+                case AREA -> part.chars().allMatch(Postcode::isUpper);
                 // 00 is never issued.
                 case LGA, UNIT -> part.chars().allMatch(Postcode::isDigit) && !"00".contentEquals(part);
                 case DISTRICT -> true;
