@@ -90,7 +90,7 @@ match found:
 
 `send` returns the typed response, an `ApiError` (for example `auth_required` or `insufficient_credits`) or a `TransportError`. `AsyncClient` has the same interface for asyncio.
 
-`ng_postcode.api` covers lookup, autocomplete, reverse geocoding and nearby search. Each function returns a `Request` value and `decode` turns a status and body into a typed result, so it works with any HTTP client without the `client` extra.
+`ng_postcode.api` covers lookup, autocomplete, reverse geocoding and nearby search. Each function returns a `Request` value and `decode` turns a status and body into a typed result, so it works with any HTTP client without the `client` extra. NIPOST dropped reverse geocoding and nearby search from its docs in December 2026; the API still answers them, but they may be withdrawn.
 
 Get a key from the [NIPOST developer dashboard](https://dashboard.postcode.gov.ng). Level 1 lookups confirm a code is assigned; levels 2 and up add address details. On a live key every lookup and autocomplete uses credits; a test key reads NIPOST's free sandbox.
 
