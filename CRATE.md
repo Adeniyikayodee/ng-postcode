@@ -44,7 +44,7 @@ fn main() -> Result<(), ParseError> {
 - `Prefix::parse` reads a code cut off after a segment, such as the district `EK-01-A03`, and `Postcode::truncate` cuts a code down to one. A prefix knows which codes it contains, so it groups them by state, LGA, district, or area.
 - `Postcode` is `Copy`, 11 bytes, and sorts by state, LGA, district, area, unit.
 
-A well-formed code is not necessarily assigned to a building, and the state is not checked against a list of state codes. Only the API can confirm that a postcode exists.
+A well-formed code has one of the 37 state codes in `STATES`, but is not necessarily assigned to a building. Only the API can confirm that a postcode exists.
 
 ## API
 
