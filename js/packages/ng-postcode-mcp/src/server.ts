@@ -170,7 +170,7 @@ export function createServer(settings: Settings): McpServer {
   return server;
 }
 
-export const VERSION = "0.4.3";
+export const VERSION = "0.5.0";
 
 /** The shared instructions, without the lines about tools this server does not have. */
 function instructionsFor(tools: readonly string[]): string {

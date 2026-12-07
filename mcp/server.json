@@ -90,7 +90,7 @@
     {
       "registryType": "npm",
       "identifier": "ng-postcode-mcp",
-      "version": "0.4.3",
+      "version": "0.5.0",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
