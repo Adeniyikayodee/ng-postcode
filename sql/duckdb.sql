@@ -20,13 +20,13 @@ CREATE OR REPLACE MACRO ng_postcode_compact(t) AS
 -- The code in any style in its compact form, EK01A03FK01, or NULL if it is not well formed.
 CREATE OR REPLACE MACRO ng_postcode_parse(t) AS
     CASE WHEN regexp_full_match(ng_postcode_compact(t),
-        '[A-Z]{2}(0[1-9]|[1-9][0-9])[A-Z0-9]{3}[A-Z]{2}(0[1-9]|[1-9][0-9])')
+        '(AB|AD|AK|AN|BA|BE|BR|BY|CR|DE|EB|ED|EK|EN|FC|GM|IM|JI|KD|KE|KG|KN|KT|KW|LA|NA|NI|OG|ON|OS|OY|PL|RI|SK|TA|YB|ZA)(0[1-9]|[1-9][0-9])[A-Z0-9]{3}[A-Z]{2}(0[1-9]|[1-9][0-9])')
         THEN ng_postcode_compact(t) END;
 
 -- A code cut off after one of its segments, such as the district EK01A03, or NULL.
 CREATE OR REPLACE MACRO ng_postcode_prefix_parse(t) AS
     CASE WHEN regexp_full_match(ng_postcode_compact(t),
-        '[A-Z]{2}((0[1-9]|[1-9][0-9])([A-Z0-9]{3}([A-Z]{2}(0[1-9]|[1-9][0-9])?)?)?)?')
+        '(AB|AD|AK|AN|BA|BE|BR|BY|CR|DE|EB|ED|EK|EN|FC|GM|IM|JI|KD|KE|KG|KN|KT|KW|LA|NA|NI|OG|ON|OS|OY|PL|RI|SK|TA|YB|ZA)((0[1-9]|[1-9][0-9])([A-Z0-9]{3}([A-Z]{2}(0[1-9]|[1-9][0-9])?)?)?)?')
         THEN ng_postcode_compact(t) END;
 
 -- The hyphenated form of a code or a prefix: EK-01-A03-FK-01, or EK-01-A03.
