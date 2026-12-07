@@ -513,7 +513,7 @@ match found:
 
 `send` returns the typed response, an `ApiError` (for example `auth_required` or `insufficient_credits`) or a `TransportError`. `AsyncClient` has the same interface for asyncio.
 
-`ng_postcode.api` covers lookup, autocomplete, reverse geocoding and nearby search. Each function returns a `Request` value and `decode` turns a status and body into a typed result, so it works with any HTTP client without the `client` extra.
+`ng_postcode.api` covers lookup, autocomplete, reverse geocoding and nearby search. Each function returns a `Request` value and `decode` turns a status and body into a typed result, so it works with any HTTP client without the `client` extra. NIPOST dropped reverse geocoding and nearby search from its docs in December 2026; the API still answers them, but they may be withdrawn.
 
 Get a key from the [NIPOST developer dashboard](https://dashboard.postcode.gov.ng). Level 1 lookups confirm a code is assigned; levels 2 and up add address details. On a live key every lookup and autocomplete uses credits; a test key reads NIPOST's free sandbox.
 
@@ -590,7 +590,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-`api` covers lookup, autocomplete, reverse geocoding and nearby search. Each function returns a `Request` value, or `InvalidRequest` for one the API cannot answer, such as an empty autocomplete or a coordinate that is not finite, and `Request::decode` turns a status and body into a typed result, so the `api` feature alone works with any HTTP client, sync or async. The `client` feature adds a small blocking one, built on `ureq`. If your program installs a `log` logger at trace level, `ureq` writes each request's bytes to it, the key among them.
+`api` covers lookup, autocomplete, reverse geocoding and nearby search. Each function returns a `Request` value, or `InvalidRequest` for one the API cannot answer, such as an empty autocomplete or a coordinate that is not finite, and `Request::decode` turns a status and body into a typed result, so the `api` feature alone works with any HTTP client, sync or async. The `client` feature adds a small blocking one, built on `ureq`. If your program installs a `log` logger at trace level, `ureq` writes each request's bytes to it, the key among them. NIPOST dropped reverse geocoding and nearby search from its docs in December 2026; the API still answers them, but they may be withdrawn.
 
 ## Features
 
@@ -666,7 +666,7 @@ if (found instanceof ApiError || found instanceof TransportError) {
 }
 ```
 
-`ng-postcode-js/api` covers `lookup`, `autocomplete`, `reverse` and `nearby`. Each returns a plain `Request`, and `decode` turns a status and body into a typed result, so it works with any HTTP client. A request that cannot succeed, such as a level outside 1 to 5, an empty autocomplete or a coordinate that is not finite, throws `RangeError` before anything is sent.
+`ng-postcode-js/api` covers `lookup`, `autocomplete`, `reverse` and `nearby`. Each returns a plain `Request`, and `decode` turns a status and body into a typed result, so it works with any HTTP client. A request that cannot succeed, such as a level outside 1 to 5, an empty autocomplete or a coordinate that is not finite, throws `RangeError` before anything is sent. NIPOST dropped reverse geocoding and nearby search from its docs in December 2026; the API still answers them, but they may be withdrawn.
 
 The client refuses redirects and a plain http base URL (except on this machine), so the key is never sent to another host or unencrypted. Response fields keep the API's own names, such as `administrative_address`.
 
@@ -798,7 +798,7 @@ if (found instanceof Result.Ok<Lookup> ok) {
 }
 ```
 
-`Api` covers `lookup`, `autocomplete`, `reverse` and `nearby`. Each returns a plain `Request`, and `Api.decode` turns a status and body into a typed result, so it works with any HTTP client. A request that cannot succeed, such as a level outside 1 to 5, a blank autocomplete or a coordinate that is not finite, throws `IllegalArgumentException` before anything is sent.
+`Api` covers `lookup`, `autocomplete`, `reverse` and `nearby`. Each returns a plain `Request`, and `Api.decode` turns a status and body into a typed result, so it works with any HTTP client. A request that cannot succeed, such as a level outside 1 to 5, a blank autocomplete or a coordinate that is not finite, throws `IllegalArgumentException` before anything is sent. NIPOST dropped reverse geocoding and nearby search from its docs in December 2026; the API still answers them, but they may be withdrawn.
 
 The client never follows redirects and refuses a plain http base URL (except on this machine), so the key is never sent to another host or unencrypted, and it gives up after 10 seconds. Fields the API may omit are `null`.
 
@@ -830,7 +830,7 @@ To validate postcodes in your own code, use the libraries: [`ng-postcode`](https
 | `lookup_postcode` | Confirms a code is assigned to a building | Yes | Credits on a live key |
 | `lookup_postcode_details` | Adds the address (level 2), building use (level 3) and more. Offered only when `NG_POSTCODE_MAX_LEVEL` is 2 or more | Yes | Uses credits on every call |
 | `autocomplete_postcode` | Suggests the next segment of a partly typed code | Yes | Credits on a live key |
-| `find_postcode_at_location` | Returns the postcode of the nearest building to a coordinate | Yes | Free tier |
+| `find_postcode_at_location` | Returns the postcode of the nearest building to a coordinate. NIPOST no longer documents the call behind it, so it may stop working | Yes | Free tier |
 | `resolve_address` | Turns a described address ("back of Fabian Hotel, off NTA Road") or a location pin into a postcode, only as precisely as the evidence allows | Yes, plus a geocoder for text | Credits on a live key |
 
 Every tool is read-only except `lookup_postcode_details`, which spends credits. Errors come back as messages the model can act on, such as a missing key or an exhausted credit balance.
@@ -969,7 +969,7 @@ Get an API key from the [NIPOST developer dashboard](https://dashboard.postcode.
 | `lookup_postcode` | Confirms a code is assigned to a building | Yes | Credits on a live key |
 | `lookup_postcode_details` | Adds the address (level 2), building use (level 3) and more. Offered only when `NG_POSTCODE_MAX_LEVEL` is 2 or more | Yes | Uses credits on every call |
 | `autocomplete_postcode` | Suggests the next segment of a partly typed code | Yes | Credits on a live key |
-| `find_postcode_at_location` | Returns the postcode of the nearest building to a coordinate | Yes | Free tier |
+| `find_postcode_at_location` | Returns the postcode of the nearest building to a coordinate. NIPOST no longer documents the call behind it, so it may stop working | Yes | Free tier |
 
 Every tool is read-only except `lookup_postcode_details`, which spends credits. Errors come back as messages the model can act on.
 

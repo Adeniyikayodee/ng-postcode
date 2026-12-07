@@ -34,7 +34,7 @@ Get an API key from the [NIPOST developer dashboard](https://dashboard.postcode.
 | `lookup_postcode` | Confirms a code is assigned to a building | Yes | Credits on a live key |
 | `lookup_postcode_details` | Adds the address (level 2), building use (level 3) and more. Offered only when `NG_POSTCODE_MAX_LEVEL` is 2 or more | Yes | Uses credits on every call |
 | `autocomplete_postcode` | Suggests the next segment of a partly typed code | Yes | Credits on a live key |
-| `find_postcode_at_location` | Returns the postcode of the nearest building to a coordinate | Yes | Free tier |
+| `find_postcode_at_location` | Returns the postcode of the nearest building to a coordinate. NIPOST no longer documents the call behind it, so it may stop working | Yes | Free tier |
 
 Every tool is read-only except `lookup_postcode_details`, which spends credits. Errors come back as messages the model can act on.
 
