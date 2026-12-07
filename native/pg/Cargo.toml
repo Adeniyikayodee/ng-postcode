@@ -21,7 +21,7 @@ pg18 = ["pgrx/pg18", "pgrx-tests/pg18"]
 pg_test = []
 
 [dependencies]
-ng-postcode = { version = "0.5.2", path = "../.." }
+ng-postcode = { version = "0.6.0", path = "../.." }
 pgrx = "=0.19.3"
 
 [dev-dependencies]
