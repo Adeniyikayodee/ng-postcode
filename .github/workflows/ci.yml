@@ -32,6 +32,15 @@ jobs:
         with:
           tool: cargo-audit,cargo-semver-checks
       - run: cargo audit
+      - uses: astral-sh/setup-uv@18d369b23da25a81e9458561248e1aafff6a70fa # v10.3.1
+      - name: No known advisory in the other lockfiles
+        run: |
+          for d in native/polars native/pg; do cargo audit -f "$d/Cargo.lock"; done
+          for d in python mcp agent native/polars; do
+            (cd "$d" && uv export -q --frozen --all-groups --no-emit-local --no-hashes | uvx pip-audit --disable-pip --no-deps -r /dev/stdin)
+          done
+          for d in js templates/nigerian-address-form; do npm audit --prefix "$d" --omit=dev; done
+          npm audit --prefix mcp/smithery
       - name: A breaking change comes with a version that says so
         run: cargo semver-checks --all-features
       - name: The agent docs match the READMEs
