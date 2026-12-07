@@ -46,7 +46,7 @@
     },
     {
       "name": "lookup_postcode",
-      "description": "Confirm a postcode is assigned to a building. Free."
+      "description": "Confirm a postcode is assigned to a building. Uses credits on a live key."
     },
     {
       "name": "lookup_postcode_details",
@@ -54,7 +54,7 @@
     },
     {
       "name": "autocomplete_postcode",
-      "description": "Suggest the next segment of a partly typed Nigerian postcode. Free."
+      "description": "Suggest the next segment of a partly typed Nigerian postcode. Uses credits on a live key."
     },
     {
       "name": "find_postcode_at_location",

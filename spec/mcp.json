@@ -1,5 +1,5 @@
 {
-  "instructions": "Tools for Nigeria's 11-character building postcode, e.g. EK-01-A03-FK-01 (state, LGA, district, area, building unit).\n- validate_postcode is offline and free: use it first on any code a user typed.\n- lookup_postcode confirms a code is assigned to a building, and is free.\n- lookup_postcode_details adds the address and building details. Every call consumes NIPOST credits, so use it only when the user asks for those details, and never repeat a call without telling them. It is capped by the server's NG_POSTCODE_MAX_LEVEL.\n- resolve_address turns a described address into a code. It answers only as precisely as its evidence allows: pass on its level and confidence, and ask the user its question instead of guessing. A location pin is the most reliable input.\n- Never substitute a suggested correction without confirming it with the user.\n- Addresses returned are personal data: use them only for the user's request.",
+  "instructions": "Tools for Nigeria's 11-character building postcode, e.g. EK-01-A03-FK-01 (state, LGA, district, area, building unit).\n- validate_postcode is offline and free: use it first on any code a user typed.\n- lookup_postcode confirms a code is assigned to a building. On a live key it uses NIPOST credits, so validate first and do not repeat it.\n- lookup_postcode_details adds the address and building details. Every call consumes NIPOST credits, so use it only when the user asks for those details, and never repeat a call without telling them. It is capped by the server's NG_POSTCODE_MAX_LEVEL.\n- resolve_address turns a described address into a code. It answers only as precisely as its evidence allows: pass on its level and confidence, and ask the user its question instead of guessing. A location pin is the most reliable input.\n- Never substitute a suggested correction without confirming it with the user.\n- Addresses returned are personal data: use them only for the user's request.",
   "tools": [
     {
       "name": "validate_postcode",
@@ -154,7 +154,7 @@
     {
       "name": "lookup_postcode",
       "title": "Look up a Nigerian postcode",
-      "description": "Confirm a postcode is assigned to a building. Free.\n\nAddress and building details are a paid lookup, listed as its own tool only when\nthe server's NG_POSTCODE_MAX_LEVEL is 2 or more.",
+      "description": "Confirm a postcode is assigned to a building. Uses credits on a live key.\n\nAddress and building details are a paid lookup, listed as its own tool only when\nthe server's NG_POSTCODE_MAX_LEVEL is 2 or more.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -549,7 +549,7 @@
     {
       "name": "autocomplete_postcode",
       "title": "Autocomplete a Nigerian postcode",
-      "description": "Suggest the next segment of a partly typed Nigerian postcode. Free.\n\nUse it while a user is still typing or only knows the start of their code. For a\ncomplete code, use validate_postcode, then lookup_postcode.",
+      "description": "Suggest the next segment of a partly typed Nigerian postcode. Uses credits on a live key.\n\nUse it while a user is still typing or only knows the start of their code. For a\ncomplete code, use validate_postcode, then lookup_postcode.",
       "inputSchema": {
         "type": "object",
         "properties": {

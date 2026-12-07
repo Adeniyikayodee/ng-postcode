@@ -53,7 +53,8 @@ INSTRUCTIONS = """\
 Tools for Nigeria's 11-character building postcode, e.g. EK-01-A03-FK-01 \
 (state, LGA, district, area, building unit).
 - validate_postcode is offline and free: use it first on any code a user typed.
-- lookup_postcode confirms a code is assigned to a building, and is free.
+- lookup_postcode confirms a code is assigned to a building. On a live key it uses \
+NIPOST credits, so validate first and do not repeat it.
 - lookup_postcode_details adds the address and building details. Every call consumes \
 NIPOST credits, so use it only when the user asks for those details, and never repeat \
 a call without telling them. It is capped by the server's NG_POSTCODE_MAX_LEVEL.
@@ -371,7 +372,7 @@ def create_server(
             ),
         ] = 1,
     ) -> PostcodeDetails:
-        """Confirm a postcode is assigned to a building. Free.
+        """Confirm a postcode is assigned to a building. Uses credits on a live key.
 
         Address and building details are a paid lookup, listed as its own tool only when
         the server's NG_POSTCODE_MAX_LEVEL is 2 or more.
@@ -444,7 +445,7 @@ def create_server(
         ],
         ctx: Context[State, Any],
     ) -> Completions:
-        """Suggest the next segment of a partly typed Nigerian postcode. Free.
+        """Suggest the next segment of a partly typed Nigerian postcode. Uses credits on a live key.
 
         Use it while a user is still typing or only knows the start of their code. For a
         complete code, use validate_postcode, then lookup_postcode.
