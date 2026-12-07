@@ -1,6 +1,6 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
-  "files": { "includes": ["**", "!**/dist", "!**/*.generated.json"] },
+  "$schema": "https://biomejs.dev/schemas/2.6.3/schema.json",
+  "files": { "includes": ["**", "!**/dist", "!**/*.generated.json", "!**/*.md"] },
   "formatter": { "indentStyle": "space", "lineWidth": 100 },
   "linter": { "rules": { "preset": "none" } }
 }
