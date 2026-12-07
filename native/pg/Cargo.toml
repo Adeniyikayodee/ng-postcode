@@ -1,6 +1,6 @@
 [package]
 name = "ng_postcode"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 description = "Nigeria's NIPOST digital postcode (NDAPS) as a native PostgreSQL type."
 license = "MIT"
