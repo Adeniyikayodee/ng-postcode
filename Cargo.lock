@@ -125,7 +125,7 @@ dependencies = [
 
 [[package]]
 name = "ng-postcode"
-version = "0.5.5"
+version = "0.6.0"
 dependencies = [
  "serde",
  "serde_json",

@@ -13,7 +13,7 @@ name = "ng_postcode_polars"
 crate-type = ["cdylib"]
 
 [dependencies]
-ng-postcode = { version = "0.5.2", path = "../.." }
+ng-postcode = { version = "0.6.0", path = "../.." }
 polars = { version = "0.55", default-features = false }
 pyo3 = { version = "0.29", features = ["abi3-py310"] }
 pyo3-polars = { version = "0.28", features = ["derive"] }
