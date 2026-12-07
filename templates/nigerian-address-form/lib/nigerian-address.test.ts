@@ -28,6 +28,7 @@ describe("checkPostcode", () => {
   it.each([
     ["100271", "That is the old six-digit code. The new postcode looks like FC-02-A09-DB-09."],
     ["FC-02-A09", "A postcode has 11 letters and digits, such as FC-02-A09-DB-09."],
+    ["XX-02-A09-DB-09", "The first two letters must be a state code, such as LA for Lagos."],
     ["FC-00-A09-DB-09", "Characters 3 and 4 must be digits from 01 to 99."],
     ["FC-02-A09-D4-09", "Characters 8 and 9 must be letters."],
     ["FC-02-A09-DB-00", "The last two characters must be digits from 01 to 99."],
