@@ -74,6 +74,11 @@ class ConformanceTest {
         return ((ObjectNode) c.deepCopy()).retain("canonical", "corrections", "error");
     }
 
+    @Test
+    void statesAreTheSharedList() {
+        assertEquals(CASES.get("states"), JSON.valueToTree(Postcode.STATES));
+    }
+
     @TestFactory
     Stream<DynamicTest> parsesValidCodes() {
         return cases(CASES.at("/parse/valid")).map(c -> dynamicTest(name(c), () -> {
