@@ -21,7 +21,7 @@ client = ["api", "dep:ureq"]
 
 [dependencies]
 serde = { version = "1", optional = true }
-serde_json = { version = "1", optional = true }
+serde_json = { version = "1.0.157", optional = true }
 ureq = { version = "3", optional = true }
 
 [dev-dependencies]
