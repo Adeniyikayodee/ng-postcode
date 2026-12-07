@@ -15,6 +15,8 @@ True
 'expected 11 letters and digits, found 7'
 """
 
+from importlib.metadata import version
+
 from ._postcode import (
     STATES,
     Corrected,
@@ -32,6 +34,8 @@ from ._postcode import (
     parse_lenient,
     parse_prefix,
 )
+
+__version__ = version("ng-postcode")
 
 __all__ = [
     "STATES",
