@@ -313,14 +313,15 @@ mod tests {
 
     #[pg_test]
     fn an_index_serves_equality_and_ranges() {
-        Spi::run(
+        Spi::run(&format!(
             "CREATE TABLE b (code ng_postcode PRIMARY KEY);
-             INSERT INTO b SELECT ng_postcode_parse(chr(65 + i % 26) || chr(65 + (i / 26) % 26)
+             INSERT INTO b SELECT ng_postcode_parse((string_to_array('{}', ' '))[1 + i % 37]
                  || lpad((1 + i % 99)::text, 2, '0') || 'A03FK' || lpad((1 + (i / 99) % 99)::text, 2, '0'))
              FROM generate_series(0, 20000) i ON CONFLICT DO NOTHING;
              CREATE INDEX ON b (ng_postcode_truncate(code, 'district'));
              ANALYZE b; SET enable_seqscan = off;",
-        )
+            ng_postcode::STATES.join(" ")
+        ))
         .unwrap();
         let plan = |sql: &str| {
             Spi::connect(|client| {
